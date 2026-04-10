@@ -7,9 +7,7 @@
 
 OVERVIEW:
 
-This program implements Double-linked, a node-based implementation of IndexUnsortedList that supports a basic Iterator and a 
-ListIterator. These iterators allow use to navigate forwards and backwards and supports add, remove, and set operations.
-Additonally there is a full test suite in ListTester that was utilized to verify correct behavior for all methods and scenerios. 
+This program implements Double-linked, a node-based implementation of IndexUnsortedList that supports a basic Iterator and a ListIterator. These iterators allow use to navigate forwards and backwards and supports add, remove, and set operations. Additonally there is a full test suite in ListTester that was utilized to verify correct behavior for all methods and scenerios. 
 
 INCLUDED FILES:
 
@@ -58,12 +56,7 @@ PROGRAM DESIGN AND IMPORTANT CONCEPTS:
  how they work together, why did you design the program this way? What, if 
  anything, could be improved? 
 
- The interface IndexUnsortedList.java is what this program is centered around. 
- This interface defines the contract signed by DoubleLinkedList when it inherits IndexUnsortedList. Some of these methods include indexed access, unsorted storage, add/remove/set operations at
- different positions, and both Iterator and ListIterator support. By using an interface, it can be easily modified for any future implementation.
- Node<T> is a double-linked node for linear data stuctures. It is able to hold an element and references to both the next and previous nodes. 
- Allowing for easy adding and removal of components on the list with the ability to move backwards. From there IUDoubleLinkedList is ready to inherit IndexUnsortedList. It maintains a head
- reference, a tail reference, a size counter, and a modCount that increments on every structural change. There are two helper methods I added to IUDoubleLinkedList, nodeAt(int index) and removeNode(Node<T>). 
+The interface IndexUnsortedList.java is what this program is centered around. This interface defines the contract signed by DoubleLinkedList when it inherits IndexUnsortedList. Some of these methods include indexed access, unsorted storage, add/remove/set operations at different positions, and both Iterator and ListIterator support. By using an interface, it can be easily modified for any future implementation. Node<T> is a double-linked node for linear data stuctures. It is able to hold an element and references to both the next and previous nodes. Allowing for easy adding and removal of components on the list with the ability to move backwards. From there IUDoubleLinkedList is ready to inherit IndexUnsortedList. It maintains a head reference, a tail reference, a size counter, and a modCount that increments on every structural change. There are two helper methods I added to IUDoubleLinkedList, nodeAt(int index) and removeNode(Node<T>). 
 
 TESTING:
 
@@ -71,6 +64,8 @@ TESTING:
  requirements? What was the testing strategy? What kinds of tests were run?
  Can your program handle bad input? Is your program  idiot-proof? How do you 
  know? What are the known issues / bugs remaining in your program?
+
+Testing was achieved with provided testing class ListTester and adding upon it in stages. Each scenario builder method constructs a list in a specific state then modifies it and tests if it was the anticipated result. These test checks every observable property of the list in that state: size, isEmpty, first, last, contains, get, indexOf, toString, all iterator states, and all expected exceptions for out-of-bounds or invalid operations. The testing class covers four list sizes being empty, one element, two elements, three elements. 
 
 
 DISCUSSION:
