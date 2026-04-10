@@ -48,16 +48,15 @@ TESTING:
 
 Testing was done with the provided testing class ListTester and adding upon it in stages. Each scenario builder method constructs a list in a specific state, modifies it, and then tests if it was the anticipated result. These test checks every observable property of the list in that state like the size, isEmpty, first, last, contains, get, indexOf, toString, all iterator states, and all expected exceptions for out-of-bounds or invalid operations. The testing class covers four list sizes: empty, one element, two elements, three elements for all of the construction scenarios. The ListIterator were also written for all of the list sizes. 
 
-All tests are passing with no failure.
+All tests are passing with no failure. The program ensures all index and
+ element arguments and throws the appropriate standard exceptions
+ (IndexOutOfBoundsException, NoSuchElementException, IllegalStateException,
+ ConcurrentModificationException) in every case required by the interface
+ contract.
 
 DISCUSSION:
- 
- Discuss the issues you encountered during programming (development)
- and testing. What problems did you have? What did you have to research
- and learn on your own? What kinds of errors did you get? How did you 
- fix them?
- 
- What parts of the project did you find challenging? Is there anything
- that finally "clicked" for you in the process of working on this project?
+
+The hardest part of this project for me was grasping the ListIterator cursor sat between elements instead of on one. Specifically this proved a challenge in the remove() method. After removing the element having the cursor in the right spot depended on if you called next() or previous(). Getting the direction logic wrong caused test to fail that used the iterators remove method because the cursor would be pointing at the wrong node after the removal, making the next next() or previous() call return the wrong element. What really helped me think about how to solve this was drawing out the nodes and working through where the cursor should be. Similarly to how we worked on the methods in class, visually seeing what we were talking about helped me find this issue. After slowly figuring out the logic I was able to fix this with the boolean lastWasNext to track the last direction. If lastWasNext is true it meant the node was behind the cursor because next() was called last, meaning that you'd have to decrement nextIndex. While if it was false the node would be at the curse and previous() was called last so it needed to advance nextNode past it. After this fix a significant amount of my tests were passing. This cursor confustion in the DLLIterator was my main challenge to grasp, and finally was able to click after much trouble shooting. Drawing the nodes became my biggest asset to really force myself to fully understand what was happening. Overall there were many challenging aspects of this project that allowed me to gain a deep understanding of iterators and how a double-linked list functions.
+
  
  
